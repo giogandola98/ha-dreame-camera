@@ -184,7 +184,8 @@ class CameraSession:
     # ------------------------------------------------------------- lifecycle
     def _extend(self) -> None:
         minutes = int(self._cfg.get(CONF_MAX_MINUTES, DEFAULT_MAX_MINUTES))
-        self.deadline = time.time() + minutes * 60
+        # 0 = no time limit: the stream stays on until turned off or it drops.
+        self.deadline = time.time() + minutes * 60 if minutes > 0 else None
 
     async def async_start(self) -> None:
         async with self._lock:

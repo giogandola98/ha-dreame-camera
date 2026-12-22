@@ -61,7 +61,7 @@ class DreameCameraConfigFlow(ConfigFlow, domain=DOMAIN):
             vol.Required(CONF_BRIDGE_TOKEN): PIN_SELECTOR,
             vol.Required(CONF_BRIDGE_HOST, default=DEFAULT_BRIDGE_HOST): str,
             vol.Required(CONF_BRIDGE_PORT, default=DEFAULT_BRIDGE_PORT): int,
-            vol.Required(CONF_MAX_MINUTES, default=DEFAULT_MAX_MINUTES): vol.All(int, vol.Range(min=1, max=60)),
+            vol.Required(CONF_MAX_MINUTES, default=DEFAULT_MAX_MINUTES): vol.All(int, vol.Range(min=0, max=60)),
             vol.Required(CONF_AUDIO, default=True): bool,
         })
         return self.async_show_form(step_id="user", data_schema=schema, errors=errors)
@@ -79,7 +79,7 @@ class DreameCameraOptionsFlow(OptionsFlow):
         current = {**self.config_entry.data, **self.config_entry.options}
         schema = vol.Schema({
             vol.Required(CONF_MAX_MINUTES, default=current.get(CONF_MAX_MINUTES, DEFAULT_MAX_MINUTES)):
-                vol.All(int, vol.Range(min=1, max=60)),
+                vol.All(int, vol.Range(min=0, max=60)),
             vol.Required(CONF_AI_URL, default=current.get(CONF_AI_URL, DEFAULT_AI_URL)): str,
             vol.Required(CONF_AI_MODEL, default=current.get(CONF_AI_MODEL, DEFAULT_AI_MODEL)): str,
             vol.Optional(CONF_AI_CONFIRM_MODEL, default=current.get(CONF_AI_CONFIRM_MODEL, DEFAULT_AI_CONFIRM_MODEL)): str,

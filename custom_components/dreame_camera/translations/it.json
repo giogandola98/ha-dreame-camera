@@ -10,7 +10,7 @@
           "bridge_token": "api_token dell'add-on",
           "bridge_host": "Host add-on",
           "bridge_port": "Porta add-on",
-          "max_minutes": "Spegnimento automatico dopo (minuti)",
+          "max_minutes": "Spegnimento automatico dopo (minuti, 0 = mai)",
           "audio": "Audio (microfono del robot)"
         }
       }
@@ -28,7 +28,7 @@
     "step": {
       "init": {
         "data": {
-          "max_minutes": "Spegnimento automatico dopo (minuti)",
+          "max_minutes": "Spegnimento automatico dopo (minuti, 0 = mai)",
           "audio": "Audio (microfono del robot)",
           "ai_url": "Indirizzo Ollama",
           "ai_model": "Modello veloce (analisi)",
