@@ -17,7 +17,7 @@ Tested on a Dreame `r5039a` with Home Assistant 2026.11 on HA OS (amd64).
 | **Add-on** *Dreame Camera Bridge* | Runs Tencent's official XP2P SDK to receive the video (direct P2P on the LAN or Tencent relay) and republishes it, without re-encoding, as RTSP **only on Home Assistant's internal network**, password protected. |
 
 The camera is **off by default**. The robot's camera starts only when someone opens the live view
-or calls `camera.turn_on`, and it switches off automatically after a configurable time (default 5 minutes).
+or calls `camera.turn_on`, and it switches off automatically after a configurable time (default 5 minutes; 0 = never).
 Showing the entity on a dashboard never wakes the robot.
 
 ## Requirements

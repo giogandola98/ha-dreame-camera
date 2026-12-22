@@ -10,7 +10,7 @@
           "bridge_token": "Add-on api_token",
           "bridge_host": "Add-on host",
           "bridge_port": "Add-on port",
-          "max_minutes": "Auto off after (minutes)",
+          "max_minutes": "Auto off after (minutes, 0 = never)",
           "audio": "Audio (robot microphone)"
         }
       }
@@ -28,7 +28,7 @@
     "step": {
       "init": {
         "data": {
-          "max_minutes": "Auto off after (minutes)",
+          "max_minutes": "Auto off after (minutes, 0 = never)",
           "audio": "Audio (robot microphone)",
           "ai_url": "Ollama URL",
           "ai_model": "Fast model (analysis)",
